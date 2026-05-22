@@ -1,0 +1,198 @@
+/* Основные цвета из основного сайта */
+:root {
+    --primary-color: #3F4137;      /* цвет шапки сайта */
+    --secondary-color: #6A6E5D;    /* дополнительный цвет */
+    --accent-color: #CC0000;       /* цвет при наведении */
+    --link-color: #0059b2;         /* цвет ссылок */
+    --background-light: #eee;      /* фон сайдбара */
+}
+
+/* Шапка админ-панели */
+#header {
+    background: var(--primary-color);
+    color: #fdc073;
+}
+
+#header a:link, #header a:visited {
+    color: #fdc073;
+}
+
+#header a:hover {
+    color: #FDA83D;
+}
+
+/* Заголовок сайта в шапке */
+#branding h1 {
+    color: #fdc073;
+}
+
+/* Хлебные крошки */
+div.breadcrumbs {
+    background: var(--secondary-color);
+    color: #fdc073;
+}
+
+div.breadcrumbs a {
+    color: #fdc073;
+}
+
+div.breadcrumbs a:hover {
+    color: #FDA83D;
+}
+
+/* Заголовки модулей */
+.module caption {
+    background: var(--primary-color);
+    color: #fdc073;
+}
+
+/* Ссылки */
+a:link, a:visited {
+    color: var(--link-color);
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+/* Кнопки в стиле основного сайта */
+input[type="submit"],
+input[type="button"],
+button,
+.button,
+.submit-row input {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fdc073;
+}
+
+input[type="submit"]:hover,
+input[type="button"]:hover,
+button:hover,
+.button:hover,
+.submit-row input:hover {
+    background-color: var(--secondary-color);
+    color: #FDA83D;
+}
+
+/* Кнопка "Сохранить" внизу формы */
+.submit-row input.default {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.submit-row input.default:hover {
+    background-color: #990000;
+}
+
+/* Панель действий вверху списка */
+.submit-row {
+    background: var(--background-light);
+    border: none;
+}
+
+/* Фильтры справа */
+#changelist-filter {
+    background: var(--background-light);
+}
+
+#changelist-filter h2 {
+    background: var(--primary-color);
+    color: #fdc073;
+}
+
+#changelist-filter h3 {
+    color: var(--primary-color);
+}
+
+#changelist-filter a:focus,
+#changelist-filter a:hover {
+    color: var(--accent-color);
+}
+
+/* Панель поиска */
+.searchbar input[type="submit"] {
+    background: var(--primary-color);
+}
+
+/* Таблица со списком записей */
+.results table thead th {
+    background: var(--secondary-color);
+    color: #fdc073;
+}
+
+.results table tbody tr.selected {
+    background: #fdc073;
+}
+
+/* Поле со слагом (транслитерация) */
+.aligned .form-row p.datetime input + a {
+    color: var(--link-color);
+}
+
+/* Ошибки и сообщения */
+.errornote {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+.success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.warning {
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+    color: #856404;
+}
+
+/* Сообщения пользователю */
+.messagelist li {
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.messagelist li.success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.messagelist li.warning {
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+    color: #856404;
+}
+
+/* Навигация по страницам */
+.paginator a:link, .paginator a:visited {
+    background: var(--primary-color);
+    color: #fdc073;
+}
+
+.paginator a:hover {
+    background: var(--secondary-color);
+    color: #FDA83D;
+}
+
+.paginator .this-page {
+    background: var(--accent-color);
+    color: white;
+}
+
+/* Выпадающие списки действий */
+.actions select {
+    background: var(--background-light);
+}
+
+.actions .button {
+    background: var(--primary-color);
+    color: #fdc073;
+}
+
+.actions .button:hover {
+    background: var(--secondary-color);
+}
