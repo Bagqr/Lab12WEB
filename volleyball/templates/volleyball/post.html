@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 
+
 {% block content %}
 <!-- Теги -->
 {% with post.tags.all as tags %}
@@ -18,7 +19,13 @@
 {% if post.photo %}
     <img class="img-article-left" src="{{post.photo.url}}">
 {% endif %}
-
+{% if user.is_authenticated %}
+    <a href="{% url 'delete_player' post.pk %}">Удалить запись</a>
+{% endif %}
+{% if perms.volleyball.change_volleyball_player %}
+<p ><a href="{% url 'edit_page' post.slug
+%}">Редактировать</a></p>
+{% endif %}
 {{post.content|linebreaks}}
 
 {% endblock %}

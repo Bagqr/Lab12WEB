@@ -397,3 +397,51 @@ ul.lang-list li a:hover {color: #fdc073;}
     flex-shrink: 0;
 }
 #footer a { text-decoration: underline; color: #aaa; }
+
+/* Стили для пагинации */
+.list-pages {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.list-pages ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.list-pages li {
+    display: inline-block;
+    margin: 0;
+}
+
+.list-pages .page-num {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #f5f5f5;
+    text-decoration: none;
+}
+
+.list-pages .page-num a {
+    color: #333;
+    text-decoration: none;
+}
+
+.list-pages .page-num:hover {
+    background: #e0e0e0;
+}
+
+.list-pages .page-num-selected {
+    background: #3F4137;
+    color: #fdc073;
+    border-color: #3F4137;
+}
+
+.list-pages .page-num-selected a {
+    color: #fdc073;
+}

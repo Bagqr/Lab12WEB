@@ -3,8 +3,14 @@ from django.db.models import Count
 
 import volleyball.views as views
 from volleyball.models import Category, TagPost
+from volleyball.utils import menu
 
 register = template.Library()
+
+@register.simple_tag
+def get_menu():
+    from volleyball.utils import menu
+    return menu
 
 @register.simple_tag(name='getcats')
 def get_categories():

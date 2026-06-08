@@ -34,8 +34,6 @@ handler400 = views.cannot_process
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('volleyball.urls')),
-    path('post/<slug:post_slug>/', views.show_post, name='post'),
-
 ]
 
 if settings.DEBUG:

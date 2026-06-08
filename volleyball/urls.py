@@ -1,21 +1,21 @@
-from django.urls import path, register_converter
+from django.urls import path, register_converter, include
 from volleyball import views
 from volleyball import converters
+from volleyball.views import VolleyballCategory
 
 register_converter(converters.FourDigitYearConverter,"year4")
 register_converter(converters.VolleySeasonConverter,"volleyseason")
 
 urlpatterns = [
-    path('', views.index, name='home'),
+    path('', views.VolleyballHome.as_view(), name='home', ),
     path('about/', views.about, name='about'),
-    path('post/<int:post_id>/', views.show_post, name='post'),
-    path('addpage/', views.addpage, name='add_page'),
+    path('post/<slug:post_slug>/', views.ShowPost.as_view(), name='post'),
     path('contact/', views.contact, name='contact'),
-    path('login/', views.login, name='login'),
-    path('cats/<int:cat_id>/', views.categories, name='cats_id'),
-    path('category/<slug:cat_slug>/', views.show_category, name='category'),
-    path('tag/<slug:tag_slug>/', views.show_tag_postlist, name='tag'),
-    path('archive/<volleyseason:season>/', views.archive, name='archive'),
+    path('users/', include('users.urls', namespace="users")),
+    path('addpage/', views.AddPage.as_view(), name='add_page'),
+    path('edit/<slug:slug>/', views.UpdatePage.as_view(), name='edit_page'),
+    path('delete/<int:pk>/', views.DeletePlayer.as_view(), name='delete_player'),
+    path('category/<slug:cat_slug>/', VolleyballCategory.as_view(), name='category'),
+    path('tag/<slug:tag_slug>/', views.TagPostList.as_view(), name='tag'),
     path('year1895/', views.year1895, name = 'year1895'),
-    path('category/<int:cat_id>/', views.show_category, name='category'),
 ]

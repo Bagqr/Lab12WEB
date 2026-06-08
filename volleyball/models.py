@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.core.validators import MaxLengthValidator, MinLengthValidator
 from django.db import models
 from django.urls import reverse
@@ -54,6 +55,9 @@ class VolleyballPlayer(models.Model):
   tags = models.ManyToManyField('TagPost', blank=True, related_name='tags', verbose_name='Тэги')
   spouse = models.OneToOneField('Spouse',on_delete=models.SET_NULL, null=True, blank=True,related_name='spouse', verbose_name='Супружество')
   club_count = models.IntegerField(blank=True, default=1, verbose_name='Клубов в карьере')
+  author = models.ForeignKey(get_user_model(),
+                             on_delete=models.SET_NULL, related_name='posts',
+                             null=True, default=None)
   class Meta:
    ordering = ['-time_create']
    indexes = [
